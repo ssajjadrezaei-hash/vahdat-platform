@@ -1,23 +1,5 @@
-<!نوع سند html>
-<html dir="rtl" lang="fa">
-<سر>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پلتفرم وحدت: اجتماعي و همزيستي مسالمت‌آميز</title>
-    <سبک>
-        بدنه {فونت-خانواده: 'Tahoma'، sans-serif؛ پس‌زمینه: linear-gradient(to bottom, #f0f8f0, #e8f5e8)؛ تراز متن: مرکز؛ حاشیه: 0؛ فاصله بین خطوط: 20px؛ رنگ: #006400؛ }
-        .logo {اندازه فونت: ۲۸ پیکسل؛ رنگ: #۰۰۶۴۰۰؛ حاشیه پایین: ۲۰ پیکسل؛ وزن فونت: پررنگ؛ }
-        ورودی، دکمه، انتخاب { margin: 10px; padding: 12px; border: 1px solid #006400; border-radius: 5px; width: 200px; }
-        دکمه { پس‌زمینه: #۰۰۶۴۰۰; رنگ: سفید; مکان‌نما: اشاره‌گر; }
-        دکمه: شناور { پس‌زمینه: #004d00; }
-        #form, #admin { نمایش: هیچ؛ حاشیه بالا: 20 پیکسل؛ }
-        #requests { text-align: right; margin-top: 20px; }
-        جدول { عرض: ۸۰٪؛ حاشیه: ۲۰ پیکسل خودکار؛ حاشیه-جمع: جمع؛}
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: right; }
-    </style>
-</head>
-<بدنه>
-    <h1 class="logo">؟؟ وَحْدَة: طراحي الگوي پلتفرم جامع خدمات اجتماعي يكپارچه</h1>
+
+    <h1 class="logo">طراحي الگوي پلتفرم جامع خدمات اجتماعي يكپارچه</h1>
     <p> نوين در تحقق عدالت و تقويت همزيستي مسالمت‌آميز ميان مسلمين</p>
     
     <div id="ورود">
