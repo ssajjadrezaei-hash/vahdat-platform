@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>áÊİÑã æÍÏÊ: ÚÏÇáÊ ÇÌÊãÇÚí æ åãÒíÓÊí ãÓÇáãÊÂãíÒ</title>
+    <style>
+        body { font-family: 'Tahoma', sans-serif; background: linear-gradient(to bottom, #f0f8f0, #e8f5e8); text-align: center; margin: 0; padding: 20px; color: #006400; }
+        .logo { font-size: 28px; color: #006400; margin-bottom: 20px; font-weight: bold; }
+        input, button, select { margin: 10px; padding: 12px; border: 1px solid #006400; border-radius: 5px; width: 200px; }
+        button { background: #006400; color: white; cursor: pointer; }
+        button:hover { background: #004d00; }
+        #form, #admin { display: none; margin-top: 20px; }
+        #requests { text-align: right; margin-top: 20px; }
+        table { width: 80%; margin: 20px auto; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: right; }
+    </style>
+</head>
+<body>
+    <h1 class="logo">?? æóÍúÏóÉ: ØÑÇÍí Çáæí áÊİÑã ÌÇãÚ ÎÏãÇÊ ÇÌÊãÇÚí í˜ÇÑå</h1>
+    <p>Ñæí˜ÑÏí äæíä ÏÑ ÊÍŞŞ ÚÏÇáÊ æ ÊŞæíÊ åãÒíÓÊí ãÓÇáãÊÂãíÒ ãíÇä ãÓáãíä</p>
+    
+    <div id="login">
+        <input type="tel" id="phone" placeholder="ÔãÇÑå ãæÈÇíá (ãËÇá: 09123456789)">
+        <button onclick="register()">ËÈÊäÇã / æÑæÏ</button>
+    </div>
+    
+    <div id="form">
+        <h2>äíÇÒÓäÌí åæÔãäÏ (ÈÎÔ ãÍáí æ ãäØŞåÇí)</h2>
+        <input type="number" id="income" placeholder="ÏÑÂãÏ ãÇåÇäå (ãíáíæä ÑíÇá)">
+        <input type="number" id="family" placeholder="ÊÚÏÇÏ ÇÚÖÇí ÎÇäæÇÏå">
+        <select id="crisis">
+            <option value="0">ÈÏæä ÈÍÑÇä</option>
+            <option value="1">ÈÍÑÇä (Óíá¡ ÒáÒáå¡ Ìä)</option>
+        </select>
+        <button onclick="suggestService()">íÔäåÇÏ ÎÏãÊ (AI ÇÎáÇŞãÍæÑ)</button>
+    </div>
+    
+    <div id="admin">
+        <h2>äá äÙÇÑÊ äÏĞíäİÚí (ÇÏãíä)</h2>
+        <p>äÇã ˜ÇÑÈÑí: admin | ÑãÒ: vahdat1404 (ÈÑÇí æÑæÏ¡ ÕİÍå Ñæ ÑİÑÔ ˜ä æ ÏæÈÇÑå ÇãÊÍÇä ˜ä)</p>
+        <button onclick="showRequests()">äãÇíÔ ÏÑÎæÇÓÊåÇ</button>
+        <button onclick="exportExcel()">ÎÑæÌí Ç˜Óá (CSV)</button>
+        <div id="requests"></div>
+    </div>
+
+    <script>
+        let requests = JSON.parse(localStorage.getItem('vahdat_requests')) || [];
+        let userPhone = localStorage.getItem('vahdat_user');
+
+        function register() {
+            let phone = document.getElementById('phone').value;
+            if (phone && phone.length >= 11) {
+                alert('˜Ï ÊÃííÏ ÔÈíåÓÇÒíÔÏå: 1234 (ÏÑ äÓÎå æÇŞÚí¡ SMS ÇÑÓÇá ãíÔæÏ)');
+                userPhone = phone;
+                localStorage.setItem('vahdat_user', phone);
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('form').style.display = 'block';
+                document.getElementById('admin').style.display = 'block'; // ÈÑÇí ÓÇÏí¡ ÇÏãíä åã ÈÇÒ ãíÔå
+            } else {
+                alert('áØİÇğ ÔãÇÑå ãæÈÇíá ãÚÊÈÑ æÇÑÏ ˜äíÏ.');
+            }
+        }
+
+        function suggestService() {
+            let income = parseFloat(document.getElementById('income').value) || 0;
+            let family = parseInt(document.getElementById('family').value) || 1;
+            let crisis = parseInt(document.getElementById('crisis').value) || 0;
+            
+            // ÇáæÑíÊã ÇæáæíÊÈäÏí ÇÒ ØÑÍ: ÈÏæä ÊÈÚíÖ¡ ÈÑ ÇÓÇÓ ÚÏÇáÊ ãáãæÓ
+            let score = (income * 0.4) + (family * 0.2) + (crisis * 0.3) + (income < 5 ? 0.1 : 0); // ÇãÊíÇÒ Çííä = äíÇÒ ÈíÔÊÑ
+            let service = score < 3 ? '˜ã˜ ÇãÏÇÏí ãäØŞåÇí (ÈÍÑÇäÒÏÇíí ÈÇ åáÇá ÇÍãÑ)' : 
+                         score < 5 ? 'ãÔÇæÑå ÍŞæŞí ãÍáí (ÍŞæŞ ÔåÑæäÏí ÈÑÇÈÑ)' : 
+                         'ÂãæÒÔ ãåÇÑÊåÇí ÇáÊíÇã ÇÌÊãÇÚí (˜ÇÑÇååÇí åãÒíÓÊí)';
+            
+            alert('íÔäåÇÏ ÎÏãÊ: ' + service + '\nÇãÊíÇÒ ÚÏÇáÊ: ' + score.toFixed(2));
+            
+            requests.push({
+                phone: userPhone,
+                service: service,
+                score: score.toFixed(2),
+                timestamp: new Date().toLocaleString('fa-IR')
+            });
+            localStorage.setItem('vahdat_requests', JSON.stringify(requests));
+            alert('ÏÑÎæÇÓÊ ÏÑ ÈáÇ˜íä ÔÈíåÓÇÒíÔÏå ËÈÊ ÔÏ (ÔİÇİíÊ ÊÖãíäÔÏå).');
+        }
+
+        function showRequests() {
+            let html = '<table><tr><th>ÔãÇÑå ãæÈÇíá</th><th>ÎÏãÊ íÔäåÇÏí</th><th>ÇãÊíÇÒ</th><th>ÒãÇä</th></tr>';
+            requests.forEach(r => {
+                html += `<tr><td>${r.phone}</td><td>${r.service}</td><td>${r.score}</td><td>${r.timestamp}</td></tr>`;
+            });
+            html += '</table>';
+            document.getElementById('requests').innerHTML = html;
+        }
+
+        function exportExcel() {
+            let csv = 'ÔãÇÑå ãæÈÇíá,ÎÏãÊ íÔäåÇÏí,ÇãÊíÇÒ,ÒãÇä\n' + 
+                      requests.map(r => `${r.phone},${r.service},${r.score},"${r.timestamp}"`).join('\n');
+            let a = document.createElement('a');
+            a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent('\ufeff' + csv); // BOM ÈÑÇí Ç˜Óá İÇÑÓí
+            a.download = 'vahdat-requests.csv';
+            a.click();
+            alert('İÇíá CSV ÏÇäáæÏ ÔÏ – ÏÑ Ç˜Óá ÈÇÒ ˜ä æ ÈÈíä ÚÏÇáÊ ØæÑ ˜ÇÑ ãí˜äå!');
+        }
+
+        // ÇÑ ŞÈáÇğ áÇíä ˜ÑÏí¡ ãÓÊŞíã ÈÑæ Èå İÑã
+        if (userPhone) {
+            document.getElementById('login').style.display = 'none';
+            document.getElementById('form').style.display = 'block';
+            document.getElementById('admin').style.display = 'block';
+            showRequests();
+        }
+    </script>
+</body>
+</html>
